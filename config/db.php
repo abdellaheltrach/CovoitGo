@@ -1,8 +1,8 @@
 <?php 
-    $host = getenv("DB_HOST");
-    $user = getenv("DB_USER");
-    $pass = getenv("DB_PASS");
-    $name = getenv("DB_NAME");
+    $host = getenv("DB_HOST")?: "127.0.0.1";
+    $user = getenv("DB_USER")?: "iken";;
+    $pass = getenv("DB_PASS")?: "sa1234";;
+    $name = getenv("DB_NAME")?: "covoitgo";
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 

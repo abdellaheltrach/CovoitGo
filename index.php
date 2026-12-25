@@ -1,3 +1,34 @@
+<?php
+require_once("./func/funtions.php");
+require_once("config/db.php");
+//read the r
+$from = $_GET["from"]??"";
+$to = $_GET["to"]??"";
+$like_from = "%". $from ."%";
+$like_to = "%". $to ."%";
+
+
+
+$stmt = $db->prepare("SELECT t.id, t.city_from, t.city_to, t.trip_date, t.trip_time, t.price, u.name AS driver_name,
+        t.seats - COALESCE(SUM(CASE WHEN r.status <> 'cancelled' THEN r.seats_booked END), 0) AS seats_left
+        FROM trips t
+        JOIN users u ON u.id = t.driver_id
+        LEFT JOIN reservations r ON r.trip_id = t.id
+        WHERE t.city_from LIKE ? AND t.city_to LIKE ? AND t.trip_date >= CURDATE()
+        GROUP BY t.id, u.name
+        ORDER BY t.trip_date, t.trip_time");
+
+
+$stmt-> bind_param("ss", $like_from, $like_to);
+
+$stmt->execute();
+
+$trips = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+
+
+$stmt->close();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,7 +71,14 @@
 <main class="mx-auto max-w-5xl px-4 py-8">
 
 <section class="mb-8 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 p-8 text-center text-white shadow-lg">
-    <h1 class="text-3xl font-bold">Find your next ride</h1>
+    <h1 class="text-3xl <?php
+require_once("./func/funtions.php");
+
+$from = $_GET["from"]??"";
+$to = $_GET["to"]??"";
+
+?>
+font-bold">Find your next ride</h1>
     <p class="mt-2 text-indigo-100">Search a trip by departure and arrival city.</p>
 </section>
 
@@ -58,32 +96,22 @@
 
 <div class="grid gap-4 sm:grid-cols-2">
 
-    <a href="trip.php?id=1" class="card block transition hover:shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-            <p class="text-lg font-bold">Casablanca &rarr; Marrakech</p>
-            <p class="text-lg font-bold text-indigo-600">80.00 DH</p>
-        </div>
-        <p class="mt-1 text-sm text-slate-500">2026-12-27 at 08:30</p>
-        <p class="mt-3 text-sm">Driver: Youssef Amrani &middot; 2 seat(s) left</p>
-    </a>
+<!--  t.trip_time, t.price, u.name AS driver_name,
+        t.seats  -->
+    <?php 
+    foreach ($trips as $value) {?>
+        <a href="trip.php?id=<?= $value["id"]?>" class="card block transition hover:shadow-xl">
+            <div class="flex items-center justify-between gap-2">
+                <p class="text-lg font-bold"><?= $value["city_from"]?> &rarr; <?=$value["city_to"]?></p>
+                <p class="text-lg font-bold text-indigo-600"><?= $value["price"] . "DH" ?></p>
+            </div>
+        <p class="mt-1 text-sm text-slate-500"><?=  $value['trip_date'] ." at ". $value['trip_time'] ?></p>
+        <p class="mt-3 text-sm"><?="Driver: " . $value["driver_name"]   ?> &middot; <?= $value["seats_left"] . " seat(s) left" ?> </p>
+        </a>
 
-    <a href="trip.php?id=2" class="card block transition hover:shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-            <p class="text-lg font-bold">Rabat &rarr; Tanger</p>
-            <p class="text-lg font-bold text-indigo-600">40.00 DH</p>
-        </div>
-        <p class="mt-1 text-sm text-slate-500">2026-12-28 at 14:00</p>
-        <p class="mt-3 text-sm">Driver: Nadia Fassi &middot; 3 seat(s) left</p>
-    </a>
 
-    <a href="trip.php?id=3" class="card block transition hover:shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-            <p class="text-lg font-bold">Fes &rarr; Casablanca</p>
-            <p class="text-lg font-bold text-indigo-600">90.00 DH</p>
-        </div>
-        <p class="mt-1 text-sm text-slate-500">2026-12-30 at 18:00</p>
-        <p class="mt-3 text-sm">Driver: Karim Benali &middot; 1 seat(s) left</p>
-    </a>
+    <?php } ?>
+    
 
 </div>
 
