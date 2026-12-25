@@ -1,10 +1,10 @@
-
+<?php $logged = isset($_SESSION["user_id"]); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Find a trip - CovoitGo</title>
+    <title><?= html($page_title) ?> - CovoitGo</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style type="text/tailwindcss">
         @layer components {
@@ -26,13 +26,18 @@
             <div class="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
                 <a href="index.php" class="nav-link">Trips</a>
 
+                <?php if ($logged): ?>
                     <a href="trip_form.php" class="nav-link">Publish a trip</a>
                     <a href="my_trips.php" class="nav-link">My trips</a>
                     <a href="reservations.php" class="nav-link">Reservations</a>
-                    <span class="text-sm text-slate-500">Hi, Abdellah</span>
-                    <form method="post" action="#">
+                    <span class="text-sm text-slate-500">Hi, <?= html($_SESSION["user_name"]) ?></span>
+                    <form method="post" action="actions/logout.php">
                         <button type="submit" class="btn-light">Log out</button>
                     </form>
+                <?php else: ?>
+                    <a href="login.php" class="nav-link">Log in</a>
+                    <a href="register.php" class="btn">Sign up</a>
+                <?php endif; ?>
 
             </div>
         </div>

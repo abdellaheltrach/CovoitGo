@@ -27,6 +27,7 @@ $trips = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
 
 $stmt->close();
+$page_title = "Find a trip";
 ?>
 
 <?php require_once "./components/header.php" ?>
