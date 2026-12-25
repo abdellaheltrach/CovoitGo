@@ -1,43 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Find a trip - CovoitGo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style type="text/tailwindcss">
-        @layer components {
-            .field { @apply w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200; }
-            .lbl { @apply mb-1.5 block text-sm font-semibold text-slate-700; }
-            .btn { @apply inline-block rounded-lg bg-indigo-600 px-4 py-2.5 text-center font-semibold text-white shadow transition hover:bg-indigo-700; }
-            .btn-light { @apply inline-block rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100; }
-            .card { @apply rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-100; }
-            .nav-link { @apply text-sm font-medium text-slate-700 hover:text-indigo-600; }
-        }
-    </style>
-</head>
-<body class="min-h-screen bg-slate-50 text-slate-800">
-<header class="bg-white shadow-sm">
-    <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-        <a href="/index.php" class="text-xl font-bold text-indigo-600">CovoitGo</a>
-        <button id="menu-btn" type="button" aria-controls="menu" class="btn-light md:hidden">Menu</button>
-        <div id="menu" class="hidden w-full md:block md:w-auto">
-            <div class="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
-                <a href="index.php" class="nav-link">Trips</a>
+<?php
+require_once("./func/funtions.php");
+require_once("config/db.php");
+//read the r
+$from = $_GET["from"]??"";
+$to = $_GET["to"]??"";
+$like_from = "%". $from ."%";
+$like_to = "%". $to ."%";
 
-                    <a href="trip_form.php" class="nav-link">Publish a trip</a>
-                    <a href="my_trips.php" class="nav-link">My trips</a>
-                    <a href="reservations.php" class="nav-link">Reservations</a>
-                    <span class="text-sm text-slate-500">Hi, Abdellah</span>
-                    <form method="post" action="#">
-                        <button type="submit" class="btn-light">Log out</button>
-                    </form>
 
-            </div>
-        </div>
-    </nav>
-</header>
-<main class="mx-auto max-w-5xl px-4 py-8">
+
+$stmt = $db->prepare("SELECT t.id, t.city_from, t.city_to, t.trip_date, t.trip_time, t.price, u.name AS driver_name,
+        t.seats - COALESCE(SUM(CASE WHEN r.status <> 'cancelled' THEN r.seats_booked END), 0) AS seats_left
+        FROM trips t
+        JOIN users u ON u.id = t.driver_id
+        LEFT JOIN reservations r ON r.trip_id = t.id
+        WHERE t.city_from LIKE ? AND t.city_to LIKE ? AND t.trip_date >= CURDATE()
+        GROUP BY t.id, u.name
+        ORDER BY t.trip_date, t.trip_time");
+
+
+$stmt-> bind_param("ss", $like_from, $like_to);
+
+$stmt->execute();
+
+$trips = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+
+
+$stmt->close();
+$page_title = "Find a trip";
+?>
+
+<?php require_once "./components/header.php" ?>
 
 <section class="mb-8 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 p-8 text-center text-white shadow-lg">
     <h1 class="text-3xl font-bold">Find your next ride</h1>
@@ -58,39 +51,25 @@
 
 <div class="grid gap-4 sm:grid-cols-2">
 
-    <a href="trip.php?id=1" class="card block transition hover:shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-            <p class="text-lg font-bold">Casablanca &rarr; Marrakech</p>
-            <p class="text-lg font-bold text-indigo-600">80.00 DH</p>
-        </div>
-        <p class="mt-1 text-sm text-slate-500">2026-12-27 at 08:30</p>
-        <p class="mt-3 text-sm">Driver: Youssef Amrani &middot; 2 seat(s) left</p>
-    </a>
+<!--  t.trip_time, t.price, u.name AS driver_name,
+        t.seats  -->
+    <?php 
+    foreach ($trips as $value) {?>
+        <a href="trip.php?id=<?= html($value["id"])?>" class="card block transition hover:shadow-xl">
+            <div class="flex items-center justify-between gap-2">
+                <p class="text-lg font-bold"><?= html($value["city_from"])?> &rarr; <?=html($value["city_to"])?></p>
+                <p class="text-lg font-bold text-indigo-600"><?= html($value["price"]) . "DH" ?></p>
+            </div>
+        <p class="mt-1 text-sm text-slate-500"><?=  html($value['trip_date']) ." at ". html($value['trip_time']) ?></p>
+        <p class="mt-3 text-sm"><?="Driver: " . html($value["driver_name"])   ?> &middot; <?= html($value["seats_left"]) . " seat(s) left" ?> </p>
+        </a>
 
-    <a href="trip.php?id=2" class="card block transition hover:shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-            <p class="text-lg font-bold">Rabat &rarr; Tanger</p>
-            <p class="text-lg font-bold text-indigo-600">40.00 DH</p>
-        </div>
-        <p class="mt-1 text-sm text-slate-500">2026-12-28 at 14:00</p>
-        <p class="mt-3 text-sm">Driver: Nadia Fassi &middot; 3 seat(s) left</p>
-    </a>
 
-    <a href="trip.php?id=3" class="card block transition hover:shadow-xl">
-        <div class="flex items-center justify-between gap-2">
-            <p class="text-lg font-bold">Fes &rarr; Casablanca</p>
-            <p class="text-lg font-bold text-indigo-600">90.00 DH</p>
-        </div>
-        <p class="mt-1 text-sm text-slate-500">2026-12-30 at 18:00</p>
-        <p class="mt-3 text-sm">Driver: Karim Benali &middot; 1 seat(s) left</p>
-    </a>
+    <?php } ?>
+    
 
 </div>
-
-</main>
-<footer class="border-t bg-white py-6 text-center text-sm text-slate-400">
-    CovoitGo &middot; Carpooling made simple
-</footer>
-<script src="assets/app.js"></script>
-</body>
-</html>
+<?php if(!$trips): ?>
+        <p class="text-center text-slate-500">No trip found.</p>
+<?php endif; ?>
+<?php require_once "./components/footer.php"?>
