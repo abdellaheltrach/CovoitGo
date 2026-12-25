@@ -100,13 +100,13 @@ font-bold">Find your next ride</h1>
         t.seats  -->
     <?php 
     foreach ($trips as $value) {?>
-        <a href="trip.php?id=<?= $value["id"]?>" class="card block transition hover:shadow-xl">
+        <a href="trip.php?id=<?= html($value["id"])?>" class="card block transition hover:shadow-xl">
             <div class="flex items-center justify-between gap-2">
-                <p class="text-lg font-bold"><?= $value["city_from"]?> &rarr; <?=$value["city_to"]?></p>
-                <p class="text-lg font-bold text-indigo-600"><?= $value["price"] . "DH" ?></p>
+                <p class="text-lg font-bold"><?= html($value["city_from"])?> &rarr; <?=html($value["city_to"])?></p>
+                <p class="text-lg font-bold text-indigo-600"><?= html($value["price"]) . "DH" ?></p>
             </div>
-        <p class="mt-1 text-sm text-slate-500"><?=  $value['trip_date'] ." at ". $value['trip_time'] ?></p>
-        <p class="mt-3 text-sm"><?="Driver: " . $value["driver_name"]   ?> &middot; <?= $value["seats_left"] . " seat(s) left" ?> </p>
+        <p class="mt-1 text-sm text-slate-500"><?=  html($value['trip_date']) ." at ". html($value['trip_time']) ?></p>
+        <p class="mt-3 text-sm"><?="Driver: " . html($value["driver_name"])   ?> &middot; <?= html($value["seats_left"]) . " seat(s) left" ?> </p>
         </a>
 
 
@@ -114,7 +114,9 @@ font-bold">Find your next ride</h1>
     
 
 </div>
-
+<?php if(!$trips): ?>
+        <p class="text-center text-slate-500">No trip found.</p>
+<?php endif; ?>
 </main>
 <footer class="border-t bg-white py-6 text-center text-sm text-slate-400">
     CovoitGo &middot; Carpooling made simple
