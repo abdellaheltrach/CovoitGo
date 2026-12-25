@@ -1,5 +1,7 @@
 <?php
 require_once '../func/funtions.php';
+require_once '../config/db.php';
+
 if ($_SERVER["REQUEST_METHOD"]!=="POST"){
     redirect("../login.php");
     }
