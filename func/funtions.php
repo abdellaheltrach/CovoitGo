@@ -26,4 +26,12 @@ function flash_html() {
 function redirect($page) {
     header("Location: " . $page);
     exit;
+    }
+
+//check is user loged in 
+function require_login($back = "login.php") {
+    if (!isset($_SESSION["user_id"])) {
+        set_flash("error", "Please log in first.");
+        redirect($back);
+    }
 }
