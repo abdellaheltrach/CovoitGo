@@ -36,3 +36,12 @@ function require_login($back = "login.php") {
         redirect($back);
     }
 }
+
+function badgeClassesByStatus($status) {
+    $colors = [
+        "pending"   => "bg-amber-100 text-amber-800",
+        "confirmed" => "bg-green-100 text-green-800",
+        "cancelled" => "bg-red-100 text-red-800"
+    ];
+    return $colors[$status] ?? "";
+}
