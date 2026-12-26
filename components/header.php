@@ -31,7 +31,7 @@
                     <a href="my_trips.php" class="nav-link">My trips</a>
                     <a href="reservations.php" class="nav-link">Reservations</a>
                     <span class="text-sm text-slate-500">Hi, <?= html($_SESSION["user_name"]) ?></span>
-                    <form method="post" action="actions/logout.php">
+                    <form method="post" action="/actions/logout.php">
                         <button type="submit" class="btn-light">Log out</button>
                     </form>
                 <?php else: ?>
@@ -43,6 +43,6 @@
         </div>
     </nav>
 </header>
-<main class="mx-auto max-w-5xl px-4 py-8"></main>
+<main class="mx-auto max-w-5xl px-4 py-8">
 
 <?= flash_html() ?>

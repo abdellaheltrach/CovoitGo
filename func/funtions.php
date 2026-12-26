@@ -1,6 +1,7 @@
 <?php
-session_start();
-
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 function html($string) {
     return htmlspecialchars($string, ENT_QUOTES,"UTF-8");
 }
@@ -18,7 +19,7 @@ function flash_html() {
     $color = $f["type"] == "success"
         ? "border-green-500 bg-green-50 text-green-800"
         : "border-red-500 bg-red-50 text-red-800";
-    return '<div class="mb-6 rounded-lg border-l-4 p-4 text-sm font-medium ' . $color . '">' . e($f["text"]) . '</div>';
+    return '<div class="mb-6 rounded-lg border-l-4 p-4 text-sm font-medium ' . $color . '">' . html($f["text"]) . '</div>';
 }
 
 
@@ -26,4 +27,12 @@ function flash_html() {
 function redirect($page) {
     header("Location: " . $page);
     exit;
+    }
+
+//check is user loged in 
+function require_login($back = "login.php") {
+    if (!isset($_SESSION["user_id"])) {
+        set_flash("error", "Please log in first.");
+        redirect($back);
+    }
 }
