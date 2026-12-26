@@ -30,8 +30,8 @@ if($id !== 0){
 <div class="mx-auto max-w-xl">
     <div class="card">
         <h1 class="mb-6 text-2xl font-bold">Publish a trip</h1>
-        <form method="post" action="#" class="space-y-4">
-            <input type="hidden" name="id" value="">
+        <form method="post" action="./actions/trip_save.php" class="space-y-4">
+            <input type="hidden" name="id" value="<?= $id ?>">
 
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
