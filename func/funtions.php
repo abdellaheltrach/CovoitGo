@@ -1,6 +1,7 @@
 <?php
-session_start();
-
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 function html($string) {
     return htmlspecialchars($string, ENT_QUOTES,"UTF-8");
 }
