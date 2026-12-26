@@ -18,7 +18,7 @@ function flash_html() {
     $color = $f["type"] == "success"
         ? "border-green-500 bg-green-50 text-green-800"
         : "border-red-500 bg-red-50 text-red-800";
-    return '<div class="mb-6 rounded-lg border-l-4 p-4 text-sm font-medium ' . $color . '">' . e($f["text"]) . '</div>';
+    return '<div class="mb-6 rounded-lg border-l-4 p-4 text-sm font-medium ' . $color . '">' . html($f["text"]) . '</div>';
 }
 
 
