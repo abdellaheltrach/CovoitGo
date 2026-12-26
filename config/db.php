@@ -1,7 +1,7 @@
 <?php 
     $host = getenv("DB_HOST")?: "127.0.0.1";
-    $user = getenv("DB_USER")?: "iken";;
-    $pass = getenv("DB_PASS")?: "sa1234";;
+    $user = getenv("DB_USER")?: "iken";
+    $pass = getenv("DB_PASS")?: "sa1234";
     $name = getenv("DB_NAME")?: "covoitgo";
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
@@ -13,6 +13,3 @@ try {
 } catch (mysqli_sql_exception $err) {
     die("database error:". $err->getMessage());
 }
-
-
-?>

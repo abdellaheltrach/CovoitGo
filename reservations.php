@@ -1,6 +1,6 @@
 <?php
-require_once "./func/funtions.php";
-require_once "./config/db.php";
+require_once __DIR__ . "/func/functions.php";
+require_once __DIR__ . "/config/db.php";
 
 
 
@@ -40,7 +40,7 @@ $page_title = "Reservations";
 
 
 
-<?php require_once "./components/header.php" ?>
+<?php require_once __DIR__ . "/components/header.php" ?>
 
 <h1 class="mb-6 text-2xl font-bold">My reservations</h1>
 <div class="space-y-4">
@@ -99,4 +99,4 @@ $page_title = "Reservations";
 <?php if (!$received): ?>
     <p class="text-slate-500">No reservation received yet.</p>
 <?php endif; ?>
-<?php require_once "./components/footer.php"?>
+<?php require_once __DIR__ . "/components/footer.php"?>

@@ -1,6 +1,6 @@
 <?php
-require_once "./func/funtions.php";
-require_once  "./config/db.php";
+require_once __DIR__ . "/func/functions.php";
+require_once __DIR__ . "/config/db.php";
 
 
 $page_title = "My trips";
@@ -22,7 +22,7 @@ $trips = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $page_title = "My trips";
 ?>
 
-<?php require_once "./components/header.php" ?>
+<?php require_once __DIR__ . "/components/header.php" ?>
 
 <div class="mb-6 flex items-center justify-between">
     <h1 class="text-2xl font-bold">My trips</h1>
@@ -60,4 +60,4 @@ $page_title = "My trips";
     <p class="text-center text-slate-500">You have not published any trip yet.</p>
 <?php endif; ?>
 
-<?php require_once "./components/footer.php"?>
+<?php require_once __DIR__ . "/components/footer.php"?>

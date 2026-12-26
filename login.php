@@ -1,10 +1,10 @@
 <?php
-require_once "./func/funtions.php";
+require_once __DIR__ . "/func/functions.php";
 $page_title = "Log in";
 ?>
 
 
-<?php require_once "./components/header.php" ?>
+<?php require_once __DIR__ . "/components/header.php" ?>
 
 
 <div class="mx-auto max-w-md">
@@ -25,4 +25,4 @@ $page_title = "Log in";
     </div>
 </div>
 
-<?php require_once "./components/footer.php"?>
+<?php require_once __DIR__ . "/components/footer.php"?>

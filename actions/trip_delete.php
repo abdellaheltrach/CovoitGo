@@ -1,10 +1,11 @@
 <?php
-require_once '../func/funtions.php';
-require_once '../config/db.php';
+require_once __DIR__ . "/../func/functions.php";
+require_once __DIR__ . "/../config/db.php";
+require_login("../login.php");
 
 
-if($_SERVER['REQUEST_METHOD'] == 'POST'){
-    $id = $_POST['id'];
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $id = (int)($_POST['id'] ?? 0);
     $driver_id = $_SESSION["user_id"];
 
 

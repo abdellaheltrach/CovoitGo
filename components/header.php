@@ -20,7 +20,7 @@
 <body class="min-h-screen bg-slate-50 text-slate-800">
 <header class="bg-white shadow-sm">
     <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-        <a href="/index.php" class="text-xl font-bold text-indigo-600">CovoitGo</a>
+        <a href="index.php" class="text-xl font-bold text-indigo-600">CovoitGo</a>
         <button id="menu-btn" type="button" aria-controls="menu" class="btn-light md:hidden">Menu</button>
         <div id="menu" class="hidden w-full md:block md:w-auto">
             <div class="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
@@ -31,7 +31,7 @@
                     <a href="my_trips.php" class="nav-link">My trips</a>
                     <a href="reservations.php" class="nav-link">Reservations</a>
                     <span class="text-sm text-slate-500">Hi, <?= html($_SESSION["user_name"]) ?></span>
-                    <form method="post" action="/actions/logout.php">
+                    <form method="post" action="actions/logout.php">
                         <button type="submit" class="btn-light">Log out</button>
                     </form>
                 <?php else: ?>

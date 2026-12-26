@@ -1,6 +1,6 @@
 <?php
-require_once "./func/funtions.php";
-require_once  "./config/db.php";
+require_once __DIR__ . "/func/functions.php";
+require_once __DIR__ . "/config/db.php";
 
 $id = (int)($_GET["id"] ?? 0);
 
@@ -54,7 +54,7 @@ $can_review = $review_reservation_id > 0;
 
 $page_title = "Trip details";
 ?>
-<?php require_once "./components/header.php" ?>
+<?php require_once __DIR__ . "/components/header.php" ?>
 
 <div class="card">
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -115,4 +115,4 @@ $page_title = "Trip details";
     </form>
 <?php endif; ?>
 
-<?php require_once "./components/footer.php"?>
+<?php require_once __DIR__ . "/components/footer.php"?>
